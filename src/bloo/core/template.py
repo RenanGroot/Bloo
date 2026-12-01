@@ -1,7 +1,6 @@
 """Counting templates.
 
-Bloo templates are JSON files that stay compatible with the format used by the
-original `cellcounter <https://github.com/dridk/cellcounter>`_ application::
+Bloo templates are JSON files::
 
     {
       "title": "Formule sanguine",
@@ -13,7 +12,7 @@ original `cellcounter <https://github.com/dridk/cellcounter>`_ application::
       ]
     }
 
-Bloo adds a few optional fields per element:
+Optional fields per element:
 
 ``ml_label``
     Name of the class predicted by the neural network that maps to this element

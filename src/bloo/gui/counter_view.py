@@ -1,4 +1,4 @@
-"""Manual counting view (the heart of the original cellcounter, improved)."""
+"""Manual counting view."""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ class CounterView(QWidget):
         self.start_btn.setChecked(on)
         self.start_btn.blockSignals(False)
         self.start_btn.setText("■  Parar (Enter)" if on else "▶  Iniciar contagem (Enter)")
-        # Like the original app, editing is locked while counting so keystrokes only count cells.
+        # Editing is locked while counting so keystrokes only count cells.
         self.sample_edit.setEnabled(not on)
         self.conc_spin.setEnabled(not on)
         if on:

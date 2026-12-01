@@ -27,8 +27,8 @@ def test_builtin_templates_load_and_map_to_classes():
     assert {e.ml_label for e in tpl.elements} == {"Basophil", "Eosinophil", "Lymphocyte", "Monocyte", "Neutrophil"}
 
 
-def test_original_cellcounter_template_is_compatible():
-    tpl = next(Template.load(p) for p in list_builtin_templates() if "original" in p.name)
+def test_french_template_maps_to_classes():
+    tpl = next(Template.load(p) for p in list_builtin_templates() if p.name == "formule_sanguine.json")
     assert tpl.by_shortcut("w").ml_label == "Neutrophil"
     assert tpl.by_ml_label("Basophil").name == "Polynucléaire basophile"
 

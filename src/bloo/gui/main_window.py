@@ -240,7 +240,6 @@ class MainWindow(QMainWindow):
     def show_about(self) -> None:
         QMessageBox.about(self, "Sobre o Bloo", (
             f"<b>Bloo {__version__}</b><br>Contador de leucócitos manual e assistido por IA.<br><br>"
-            "Inspirado no <a href='https://github.com/dridk/cellcounter'>cellcounter</a> de dridk (MIT).<br>"
             "Modelo treinado no White Blood Cells Dataset (Kaggle).<br><br>"
             "<i>Ferramenta de apoio — não substitui a análise de um profissional habilitado.</i>"))
 

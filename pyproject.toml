@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bloo"
 version = "0.1.0"
-description = "Contador de leucócitos manual e assistido por IA (inspirado no cellcounter)"
+description = "Contador de leucócitos manual e assistido por IA"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
