@@ -1,0 +1,13 @@
+{
+  "title": "Formule sanguine",
+  "author": "dridk (cellcounter original)",
+  "max_count": 100,
+  "concentration": 1,
+  "elements": [
+    {"name": "Polynucléaire neutrophile", "count": 0, "color": "#ff6b33", "shortcut": "w"},
+    {"name": "Polynucléaire eosinophile", "count": 0, "color": "#FFCA63", "shortcut": "x"},
+    {"name": "Polynucléaire basophile", "count": 0, "color": "#C84FCB", "shortcut": "c"},
+    {"name": "Lymphocyte", "count": 0, "color": "#905BF1", "shortcut": "v"},
+    {"name": "Monocyte", "count": 0, "color": "#01C7A6", "shortcut": "b"}
+  ]
+}

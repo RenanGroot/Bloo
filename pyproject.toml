@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bloo"
+version = "0.1.0"
+description = "Contador de leucócitos manual e assistido por IA (inspirado no cellcounter)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["hematology", "white blood cells", "cell counter", "deep learning", "pyside6"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["numpy>=1.24", "pillow>=10.0"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+ml = ["torch>=2.2", "torchvision>=0.17", "opencv-python-headless>=4.8", "matplotlib>=3.7"]
+all = ["bloo[gui,ml]"]
+dev = ["bloo[all]", "pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+bloo = "bloo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bloo = ["templates/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --doctest-modules --ignore=src/bloo/gui"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["B008"]

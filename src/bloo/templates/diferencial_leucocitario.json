@@ -1,0 +1,14 @@
+{
+  "title": "Diferencial leucocitário",
+  "author": "Bloo",
+  "max_count": 100,
+  "concentration": 7.5,
+  "unit": "×10³/µL",
+  "elements": [
+    {"name": "Neutrófilo", "shortcut": "z", "color": "#ff6b33", "ml_label": "Neutrophil", "ref_min": 40, "ref_max": 75, "description": "Núcleo segmentado (2–5 lóbulos), citoplasma rosado com granulação fina."},
+    {"name": "Eosinófilo", "shortcut": "x", "color": "#ffca63", "ml_label": "Eosinophil", "ref_min": 1, "ref_max": 6, "description": "Núcleo bilobulado, grânulos grosseiros alaranjados."},
+    {"name": "Basófilo", "shortcut": "c", "color": "#c84fcb", "ml_label": "Basophil", "ref_min": 0, "ref_max": 2, "description": "Grânulos grosseiros azul-escuros que encobrem o núcleo."},
+    {"name": "Linfócito", "shortcut": "v", "color": "#905bf1", "ml_label": "Lymphocyte", "ref_min": 20, "ref_max": 45, "description": "Núcleo redondo e denso, pouco citoplasma azulado."},
+    {"name": "Monócito", "shortcut": "b", "color": "#01c7a6", "ml_label": "Monocyte", "ref_min": 2, "ref_max": 10, "description": "Maior leucócito; núcleo reniforme/dobrado, citoplasma cinza-azulado."}
+  ]
+}

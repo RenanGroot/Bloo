@@ -1,0 +1,20 @@
+{
+  "title": "Diferencial completo (com formas imaturas)",
+  "author": "Bloo",
+  "max_count": 100,
+  "concentration": 7.5,
+  "unit": "×10³/µL",
+  "elements": [
+    {"name": "Neutrófilo segmentado", "shortcut": "z", "color": "#ff6b33", "ml_label": "Neutrophil", "ref_min": 40, "ref_max": 75},
+    {"name": "Bastonete", "shortcut": "a", "color": "#ff9a6b", "ref_min": 0, "ref_max": 5},
+    {"name": "Metamielócito", "shortcut": "s", "color": "#e0475b", "ref_min": 0, "ref_max": 0},
+    {"name": "Mielócito", "shortcut": "d", "color": "#b7313f", "ref_min": 0, "ref_max": 0},
+    {"name": "Eosinófilo", "shortcut": "x", "color": "#ffca63", "ml_label": "Eosinophil", "ref_min": 1, "ref_max": 6},
+    {"name": "Basófilo", "shortcut": "c", "color": "#c84fcb", "ml_label": "Basophil", "ref_min": 0, "ref_max": 2},
+    {"name": "Linfócito", "shortcut": "v", "color": "#905bf1", "ml_label": "Lymphocyte", "ref_min": 20, "ref_max": 45},
+    {"name": "Linfócito atípico", "shortcut": "f", "color": "#5c6bc0", "ref_min": 0, "ref_max": 0},
+    {"name": "Monócito", "shortcut": "b", "color": "#01c7a6", "ml_label": "Monocyte", "ref_min": 2, "ref_max": 10},
+    {"name": "Blasto", "shortcut": "g", "color": "#37474f", "ref_min": 0, "ref_max": 0},
+    {"name": "Eritroblasto", "shortcut": "n", "color": "#8d6e63", "counts_in_total": false, "description": "Contado à parte, por 100 leucócitos."}
+  ]
+}

@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# dados e artefatos grandes
+data/*
+!data/.gitkeep
+!data/README.md
+models/*.pt
+models/*.pth
+models/*.history.json
+reports/
+*.bloo.json
+
+.idea/
+.vscode/
+.DS_Store
