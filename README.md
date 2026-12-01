@@ -42,7 +42,7 @@ classificador de leucócitos com redes neurais treinado no
 Requer Python ≥ 3.10.
 
 ```bash
-git clone https://github.com/<seu-usuario>/Bloo.git
+git clone https://github.com/RenanGroot/Bloo.git
 cd Bloo
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 
