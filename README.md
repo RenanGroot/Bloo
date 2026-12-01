@@ -2,10 +2,9 @@
 
 **Contador de leucócitos manual e assistido por IA.**
 
-O Bloo é uma versão reescrita e ampliada do [cellcounter](https://github.com/dridk/cellcounter)
-(dridk), o contador manual de células para hematologia. Ele mantém o que tornava o original
-prático (contar pelo teclado, uma tecla por tipo de célula, templates em JSON) e acrescenta um
-classificador de leucócitos com redes neurais treinado no
+O Bloo é um contador de células para hematologia. A contagem é feita pelo teclado, com uma
+tecla por tipo de célula e templates em JSON, e pode ser complementada por um classificador de
+leucócitos com redes neurais treinado no
 [White Blood Cells Dataset](https://www.kaggle.com/datasets/masoudnickparvar/white-blood-cells-dataset) do Kaggle.
 
 ![Tela de contagem](docs/img/contagem.png)
@@ -15,27 +14,29 @@ classificador de leucócitos com redes neurais treinado no
 
 ---
 
-## O que mudou em relação ao cellcounter
+## Recursos
 
-| | cellcounter (original) | **Bloo** |
-|---|---|---|
-| Contagem pelo teclado (tecla = +1, Shift+tecla = −1) | ✅ | ✅ |
-| Clique = +1, clique direito = −1 | ✅ | ✅ |
-| Templates JSON | ✅ | ✅ **mesmo formato** e campos novos opcionais |
-| Desfazer (Ctrl+Z) com histórico completo | – | ✅ |
-| Valores absolutos (% × leucócitos totais) | multiplicador simples | ✅ com unidade |
-| Valores de referência com alerta ▲/▼ | – | ✅ |
-| Intervalo de confiança 95 % (Wilson) por célula | – | ✅ |
-| Elementos fora do total (ex.: eritroblastos /100 leucócitos) | – | ✅ |
-| Salvar e reabrir sessões, salvamento automático | – | ✅ |
-| Exportar CSV / JSON / relatório em texto | – | ✅ |
-| Observações morfológicas | – | ✅ |
-| **Classificação automática por IA** | – | ✅ 5 classes |
-| Revisão das predições de baixa confiança antes de contar | – | ✅ |
-| Rastreio da origem de cada célula (manual × IA) | – | ✅ |
-| Detecção de leucócitos num campo inteiro da lâmina | – | 🧪 experimental |
-| CLI para treino, avaliação e predição em lote | – | ✅ |
-| Testes automatizados e CI | – | ✅ |
+**Contagem manual**
+- Contagem pelo teclado (tecla = +1, Shift+tecla = −1) ou pelo mouse (clique = +1, clique direito = −1)
+- Desfazer (Ctrl+Z) com histórico completo
+- Templates JSON configuráveis
+- Valores absolutos (% × leucócitos totais) com unidade
+- Valores de referência com alerta ▲/▼
+- Intervalo de confiança 95 % (Wilson) por célula
+- Elementos fora do total (ex.: eritroblastos /100 leucócitos)
+- Salvar e reabrir sessões, com salvamento automático
+- Exportação em CSV, JSON ou relatório em texto
+- Campo para observações morfológicas
+
+**Inteligência artificial**
+- Classificação automática em 5 classes de leucócitos
+- Revisão das predições de baixa confiança antes de contar
+- Rastreio da origem de cada célula (manual × IA)
+- Detecção de leucócitos num campo inteiro da lâmina 🧪 experimental
+- CLI para treino, avaliação e predição em lote
+
+**Projeto**
+- Testes automatizados e CI
 
 ## Instalação
 
@@ -71,8 +72,8 @@ bloo gui --template meu_template.json   # outro template
 | Salvar sessão / Exportar | **Ctrl+S** / **Ctrl+E** |
 | Painel de IA | **Ctrl+I** |
 
-Os atalhos padrão ficam na fileira de baixo do teclado (ABNT2/QWERTY), como no original. O template
-`formule_sanguine_original.json`, com as teclas W X C V B do layout AZERTY, também vem incluído.
+Os atalhos padrão ficam na fileira de baixo do teclado (ABNT2/QWERTY). Também vem incluído um
+template em francês com as teclas W X C V B do layout AZERTY.
 Ao atingir o total (100 células, por padrão), a contagem para sozinha, toca um aviso e mostra o
 resumo.
 
@@ -135,7 +136,7 @@ bloo detect campo.jpg --model models/bloo_wbc.pt --out campo_anotado.png --crops
 
 ## Templates
 
-Mesmo formato do cellcounter, com campos opcionais novos:
+Os templates são arquivos JSON com estes campos (os da lista abaixo são opcionais):
 
 ```json
 {
@@ -162,7 +163,7 @@ Mesmo formato do cellcounter, com campos opcionais novos:
 
 Templates incluídos (`bloo templates`): **diferencial leucocitário** (5 tipos),
 **diferencial completo** (bastonetes, formas imaturas, linfócitos atípicos, blastos,
-eritroblastos) e o **original do cellcounter**.
+eritroblastos) e a **formule sanguine** (em francês, teclado AZERTY).
 
 > Os intervalos de referência dos templates são valores típicos para adultos. Ajuste-os aos
 > valores do seu laboratório.
@@ -174,7 +175,7 @@ Bloo/
 ├── src/bloo/
 │   ├── cli.py                 # comando `bloo` (gui, train, evaluate, predict, detect, …)
 │   ├── core/                  # sem dependências pesadas
-│   │   ├── template.py        # templates JSON (compatíveis com o cellcounter)
+│   │   ├── template.py        # templates JSON
 │   │   ├── session.py         # contagem, desfazer, estatísticas, IC95%, serialização
 │   │   └── export.py          # CSV / JSON / relatório texto
 │   ├── ml/
@@ -206,7 +207,6 @@ ruff check src tests
 
 ## Créditos e licença
 
-- Interface e conceito de contagem: [cellcounter](https://github.com/dridk/cellcounter), de Sacha Schutz (dridk), licença MIT.
 - Dados: [White Blood Cells Dataset](https://www.kaggle.com/datasets/masoudnickparvar/white-blood-cells-dataset)
   (Masoud Nickparvar, Kaggle). Consulte a página do dataset para a licença e as fontes originais
   das imagens e cite-as se publicar resultados.
